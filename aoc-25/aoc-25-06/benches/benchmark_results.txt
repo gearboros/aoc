@@ -1,0 +1,5 @@
+aoc-25-06               time:   [713.20 µs 717.25 µs 721.35 µs]
+Found 3 outliers among 100 measurements (3.00%)
+  1 (1.00%) low mild
+  2 (2.00%) high mild
+

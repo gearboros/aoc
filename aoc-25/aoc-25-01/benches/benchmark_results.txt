@@ -1,0 +1,8 @@
+aoc-25-01               time:   [42.541 µs 42.619 µs 42.701 µs]
+                        change: [−0.9546% −0.2906% +0.2074%] (p = 0.38 > 0.05)
+                        No change in performance detected.
+Found 7 outliers among 100 measurements (7.00%)
+  1 (1.00%) low mild
+  3 (3.00%) high mild
+  3 (3.00%) high severe
+

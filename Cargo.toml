@@ -1,8 +1,10 @@
 [workspace]
 resolver = "3"
-members = ["aoc-*"]
+members = ["aoc-25/aoc-*"]
 
 [workspace.dependencies]
 regex = "1.12.2"
 rayon = "1.10"
 itertools = "0.12.1"
+good_lp = { version = "1.14.2", features = ["minilp"], default-features = false }
+criterion = "0.8.1"

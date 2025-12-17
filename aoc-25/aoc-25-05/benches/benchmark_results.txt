@@ -1,0 +1,5 @@
+aoc-25-05               time:   [99.629 µs 99.864 µs 100.12 µs]
+Found 8 outliers among 100 measurements (8.00%)
+  4 (4.00%) high mild
+  4 (4.00%) high severe
+
