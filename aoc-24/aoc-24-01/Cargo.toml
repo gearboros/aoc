@@ -1,0 +1,16 @@
+[package]
+name = "aoc-24-01"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+
+[lib]
+path = "src/lib.rs"
+
+[dev-dependencies]
+criterion = { workspace = true }
+
+[[bench]]
+name = "day01"
+harness = false
