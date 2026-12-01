@@ -1,0 +1,6 @@
+aoc-26-01               time:   [68.169 µs 68.378 µs 68.640 µs]
+                        change: [+0.2407% +0.8480% +1.5797%] (p = 0.00 < 0.05)
+                        Change within noise threshold.
+Found 1 outliers among 100 measurements (1.00%)
+  1 (1.00%) high severe
+
