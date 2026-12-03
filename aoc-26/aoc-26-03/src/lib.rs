@@ -20,7 +20,7 @@ pub fn solve(input: &str) -> (usize, usize) {
         .map(|i| calc_coords_from_idx(length, i))
         .collect();
 
-    let mut squares = 0;;
+    let mut squares = 0;
 
     // from each tree, check all possible squares going right and down if their corners are trees
     for tree in trees.iter() {
@@ -35,35 +35,26 @@ pub fn solve(input: &str) -> (usize, usize) {
         }
     }
 
-    // negative coordinates => false, positive coordinates => check
-    let in_trees = |(x, y): (isize, isize)| match (usize::try_from(x), usize::try_from(y)) {
-        (Ok(x), Ok(y)) => x < length && y < length && check_tree(&grid, (x, y), length),
-        _ => false,
-    };
-
     let mut rotated = 0;
 
-    // check each pair for associated corners for a square. Finds each square 4 times.
-    for (t1, t2) in trees.iter().cartesian_product(trees.iter()).filter(|(a, b)| a != b) {
-        let x1 = t1.0 as isize;
-        let x2 = t2.0 as isize;
-        let y1 = t1.1 as isize;
-        let y2 = t2.1 as isize;
-
-        let dx: isize = x1 - x2;
-        let dy: isize = y1 - y2;
-
-        let v = (-dy, dx);
-
-        let t3 = (x1 + v.0, y1 + v.1);
-        let t4 = (x2 + v.0, y2 + v.1);
-
-        if in_trees(t3) && in_trees(t4) {
-            rotated += 1;
+    // for each tree, assume it's the top left corner and check the associated squares
+    for &(x, y) in &trees {
+        for dx in 1..length - x.max(y) {
+            let max_dy = x.min(length - y - dx - 1);
+            for dy in 0..=max_dy {
+                let q = (x + dx, y + dy);
+                let s = (x - dy, y + dx);
+                let r = (x + dx - dy, y + dx + dy);
+                if grid[calc_idx_from_coords(q, length)]
+                    && grid[calc_idx_from_coords(s, length)]
+                    && grid[calc_idx_from_coords(r, length)] {
+                    rotated += 1;
+                }
+            }
         }
     }
 
-    (squares, rotated / 4)
+    (squares, rotated)
 }
 
 fn check_tree(grid: &Vec<bool>, p1: (usize, usize), length: usize) -> bool {
