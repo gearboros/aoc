@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["aoc-24/aoc-*", "aoc-25/aoc-*"]
+members = ["aoc-24/aoc-*", "aoc-25/aoc-*", "aoc-26/aoc-*"]
 
 [workspace.dependencies]
 regex = "1.12.2"
