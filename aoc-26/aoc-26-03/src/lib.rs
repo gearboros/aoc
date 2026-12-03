@@ -1,9 +1,9 @@
-use std::collections::HashSet;
+use rustc_hash::FxHashSet;
 use itertools::Itertools;
 
 pub fn solve(input: &str) -> (usize, usize) {
     // no need for a grid, just save tree locations
-    let trees: HashSet<(usize, usize)> = input.lines()
+    let trees: FxHashSet<(usize, usize)> = input.lines()
         .enumerate()
         .flat_map(|(y, line)| {
             line.chars()
@@ -14,7 +14,7 @@ pub fn solve(input: &str) -> (usize, usize) {
         .collect();
     let length = input.lines().filter(|line| !line.trim().is_empty()).count();
 
-    let mut squares: HashSet<((usize, usize), (usize, usize))> = HashSet::new();
+    let mut squares: FxHashSet<((usize, usize), (usize, usize))> = FxHashSet::default();
 
     // from each tree, check all possible squares going right and down if their corners are trees
     for tree in trees.iter() {
