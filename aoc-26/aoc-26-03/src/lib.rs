@@ -1,37 +1,43 @@
-use rustc_hash::FxHashSet;
 use itertools::Itertools;
 
 pub fn solve(input: &str) -> (usize, usize) {
-    // no need for a grid, just save tree locations
-    let trees: FxHashSet<(usize, usize)> = input.lines()
+    let length = input.lines().filter(|line| !line.trim().is_empty()).count();
+    // no need for a set or hash, vec<bool> bool with every point in the grid being an entry
+    // '.' = false, '#' = true. Can lookup any tree by calculating grid idx from x & y.
+    let grid: Vec<bool> = input.lines()
+        .filter(|line| !line.trim().is_empty())
         .enumerate()
-        .flat_map(|(y, line)| {
+        .flat_map(|(_, line)| {
             line.chars()
-                .enumerate()
-                .filter(|(_, c)| c == &'#')
-                .map(move |(x, _)| (x, y))
+                .map(|c| c == '#')
         })
         .collect();
-    let length = input.lines().filter(|line| !line.trim().is_empty()).count();
 
-    let mut squares: FxHashSet<((usize, usize), (usize, usize))> = FxHashSet::default();
+    // Plus a list of trees for iterating, could also be built in a one loop with the grid
+    let trees: Vec<(usize, usize)> = grid
+        .iter()
+        .positions(|&b| b)
+        .map(|i| calc_coords_from_idx(length, i))
+        .collect();
+
+    let mut squares = 0;;
 
     // from each tree, check all possible squares going right and down if their corners are trees
     for tree in trees.iter() {
         let x = tree.0;
         let y = tree.1;
         for i in 1..(length - tree.0) {
-            if trees.contains(&(x, y+i))
-                && trees.contains(&(x+i, y))
-                && trees.contains(&(x+i,y+i)) {
-                squares.insert(((x,y), (x, y+i)));
+            if check_tree(&grid, (x, y+i), length)
+                && check_tree(&grid, (x+i, y), length)
+                && check_tree(&grid, (x+i, y+i), length) {
+                squares += 1;
             }
         }
     }
 
     // negative coordinates => false, positive coordinates => check
     let in_trees = |(x, y): (isize, isize)| match (usize::try_from(x), usize::try_from(y)) {
-        (Ok(x), Ok(y)) => trees.contains(&(x, y)),
+        (Ok(x), Ok(y)) => x < length && y < length && check_tree(&grid, (x, y), length),
         _ => false,
     };
 
@@ -57,7 +63,23 @@ pub fn solve(input: &str) -> (usize, usize) {
         }
     }
 
-    (squares.len(), rotated / 4)
+    (squares, rotated / 4)
+}
+
+fn check_tree(grid: &Vec<bool>, p1: (usize, usize), length: usize) -> bool {
+    let i = calc_idx_from_coords((p1.0, p1.1), length);
+    i < grid.len() && grid[i]
+}
+
+// vec<bool> a flattened grid, where every grid coord is display by one idx value:
+// idx % length => x, idx / length => y
+fn calc_coords_from_idx(length: usize, i: usize) -> (usize, usize) {
+    (i % length, i / length)
+}
+
+
+fn calc_idx_from_coords(p0: (usize, usize), length: usize) -> usize {
+    p0.1 * length + p0.0
 }
 
 #[cfg(test)]
