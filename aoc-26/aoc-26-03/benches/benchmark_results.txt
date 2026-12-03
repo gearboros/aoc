@@ -1,0 +1,5 @@
+aoc-26-03               time:   [19.339 ms 19.393 ms 19.451 ms]
+Found 6 outliers among 100 measurements (6.00%)
+  4 (4.00%) high mild
+  2 (2.00%) high severe
+
