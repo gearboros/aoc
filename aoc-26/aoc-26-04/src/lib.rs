@@ -1,64 +1,47 @@
 pub fn solve(input: &str) -> (usize, usize) {
     let mut count = 0;
-    let valid_chars = ['r', 'o', 'y', 'g', 'b', 'v'];
     for line in input.lines() {
-        let rep = find_repeating_string(line, &valid_chars);
+        let rep = find_repeating_string(line);
         count += rep.len();
     }
     let long_line: String = input.chars().filter(|c| !c.is_whitespace()).collect();
-    let rep = find_repeating_string(&long_line, &valid_chars);
+    let rep = find_repeating_string(&long_line);
     (count, rep.len())
 }
 
-fn find_repeating_string(line: &str, valid_chars: &[char; 6]) -> String {
-    let chars = line.chars().collect::<Vec<char>>();
-    let mut idx = 0;
-    let mut cand = String::new();
-    loop {
-        if idx >= chars.len() {
-            return cand;
-        } else {
-            if chars[idx] == '?' {
-                let mut best: Option<String> = None;
-                for c in valid_chars {
-                    let mut newline = chars.clone();
-                    newline[idx] = *c;
-                    let newline: String = newline.iter().collect();
-                    let r = find_repeating_string(&newline, valid_chars);
-                    if best.as_ref().map_or(true, |b| r.len() < b.len()) {
-                        best = Some(r);
-                    }
-                }
-                return best.unwrap();
-            } else {
-                cand.push(chars[idx]);
-                idx += 1;
-            }
-        }
-        let mut test = cand.clone();
-        let cand_works: bool = loop {
-            test.push_str(&cand);
-            if test.len() >= line.len() {
-                break pattern_match(&line, &test);
-            }
-        };
-        if cand_works {
-            return cand;
-        }
-        if cand.len() >= line.len() {
-            return cand;
-        }
-    }
-}
+fn find_repeating_string(line: &str) -> String {
+    let chars: Vec<char> = line.chars().collect();
 
-fn pattern_match(line: &&str, tests: &String) -> bool {
-    let test_chars = tests.chars().collect::<Vec<char>>();
-    for (idx, c) in line.chars().enumerate() {
-        if c != '?' && c != test_chars[idx] {
-            return false;
+    // trying to find repeating patterns by building potential patterns from length 1 to max
+    for cand_length in 1..=chars.len() {
+        let mut cand = vec!['.'; cand_length];
+
+        // we build the candidate by replacing . placeholders with actual chars where line has them
+        // everything that is already replaced must match all upcoming idx % length checks
+        let ok = chars.iter().enumerate().all(|(i, &c)| {
+            if c == '?' {
+                return true;
+            }
+            let slot = cand[i % cand_length];
+            if slot == '.' {
+                // our candidate is still not filled here and c is an actual char -> fill candidate
+                cand[i % cand_length] = c;
+                true
+            } else {
+                // candidate is filled here => must match, otherwise quit early
+                slot == c
+            }
+        });
+
+        if ok {
+            // can still contain dots, but only length matters.
+            return cand
+                .into_iter()
+                .collect();
         }
     }
-    true
+
+    panic!("did not find a valid repetition")
 }
 
 #[cfg(test)]
@@ -73,6 +56,6 @@ mod tests {
 
     #[test]
     fn real() {
-        assert_eq!(solve(include_str!("input")), (0, 0));
+        assert_eq!(solve(include_str!("input")), (8144, 1932));
     }
 }
