@@ -1,5 +1,7 @@
-aoc-26-05               time:   [1.2395 ms 1.2434 ms 1.2472 ms]
+aoc-26-05               time:   [673.38 µs 676.16 µs 679.30 µs]
+                        change: [−46.048% −45.757% −45.429%] (p = 0.00 < 0.05)
+                        Performance has improved.
 Found 2 outliers among 100 measurements (2.00%)
-  1 (1.00%) low mild
   1 (1.00%) high mild
+  1 (1.00%) high severe
 

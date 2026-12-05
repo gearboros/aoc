@@ -26,14 +26,45 @@ impl Command {
             Command::DIV(x) => {
                 val / x
             }
+            // REP & OCT without allocating Strings
             Command::REP((x, y)) => {
-                let t = val.to_string();
-                let t = t.replace(char::from_digit(*x as u32, 10).unwrap(), &char::from_digit(*y as u32, 10).unwrap().to_string());
-                t.parse().unwrap()
+                if val == 0 {
+                    return if *x == 0 { *y } else { 0 };
+                }
+                // rebuild val into out digit by digit with % and replacing if necessary
+                let mut v = val;
+                let mut out = 0;
+                let mut place = 1;
+                while v > 0 {
+                    let d = v % 10;
+                    let d = if d == *x { *y } else { d };
+                    out += d * place;
+                    v /= 10;
+                    place *= 10;
+                }
+                out
             }
             Command::OCT => {
-                format!("{:o}", val).parse().unwrap()
+                // octal digits read back as a decimal number
+                let mut v = val;
+                let mut out = 0;
+                let mut place = 1;
+                while v > 0 {
+                    out += (v % 8) * place;
+                    v /= 8;
+                    place *= 10;
+                }
+                out
             }
+            // nicer to read but only half as fast
+            // Command::REP((x, y)) => {
+            //     let t = val.to_string();
+            //     let t = t.replace(char::from_digit(*x as u32, 10).unwrap(), &char::from_digit(*y as u32, 10).unwrap().to_string());
+            //     t.parse().unwrap()
+            // }
+            // Command::OCT => {
+            //     format!("{:o}", val).parse().unwrap()
+            // }
             Command::TEN => {
                 val / 10
             }
