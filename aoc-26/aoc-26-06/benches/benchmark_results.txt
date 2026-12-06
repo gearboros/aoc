@@ -1,7 +1,7 @@
-aoc-26-06               time:   [1.2062 ms 1.2106 ms 1.2153 ms]
-                        change: [+1.1648% +1.7022% +2.2905%] (p = 0.00 < 0.05)
-                        Performance has regressed.
-Found 6 outliers among 100 measurements (6.00%)
-  4 (4.00%) high mild
+aoc-26-06               time:   [1.3877 ms 1.3933 ms 1.3994 ms]
+                        change: [−0.4359% +0.3357% +1.0321%] (p = 0.39 > 0.05)
+                        No change in performance detected.
+Found 8 outliers among 100 measurements (8.00%)
+  6 (6.00%) high mild
   2 (2.00%) high severe
 
